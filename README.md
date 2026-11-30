@@ -1,5 +1,7 @@
 # Team portfolio — clickable design preview
 
+Live preview: https://lextermorgan.github.io/ui-lanjut-portfolio-mockup/
+
 Vue 3 mockup for team review. Local sample data, placeholder content, no API calls.
 This is a design preview, not the implementation.
 
