@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team portfolio — design preview</title>
+<meta name="description" content="Design preview for a five-person team portfolio. Placeholder content.">
+<style>
+  :root{
+    --paper:#F3EEE4;
+    --card:#F8F4EC;
+    --ink:#17150F;
+    --muted:#6B6257;
+    --line:rgba(23,21,15,.17);
+    --accent:#B43A22;
+    --wash:#EAE2D3;
+    --display:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.55 var(--sans);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  h1,h2,h3,p,ul{margin:0}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  [v-cloak]{display:none}
+
+  .shell{max-width:1120px;margin:0 auto;padding:0 20px}
+  @media (min-width:760px){ .shell{padding:0 32px} }
+
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);
+    padding:12px 16px;font:12px var(--mono);z-index:60;
+  }
+  .skip:focus{left:12px;top:12px}
+
+  /* ---------- preview strip ---------- */
+  .previewbar{
+    background:var(--wash);border-bottom:1px solid var(--line);
+    font:10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  .previewbar .shell{height:30px;display:flex;align-items:center;gap:12px}
+  .previewbar b{color:var(--accent);font-weight:600}
+
+  /* ---------- header ---------- */
+  .site-head{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+  .brand{
+    font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;
+  }
+  .brand span{color:var(--accent)}
+  .nav{display:flex;gap:2px}
+  .nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+    font:10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  }
+  .nav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+  @media (max-width:420px){ .nav a{padding:0 8px;letter-spacing:.08em} .brand{font-size:11px} }
+
+  /* ---------- typography ---------- */
+  .eyebrow{font:10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .display{font:600 clamp(38px,10.4vw,86px)/.95 var(--display);letter-spacing:-.03em}
+  .display em{font-style:italic;color:var(--accent)}
+  .h2{font:600 clamp(24px,4.6vw,34px)/1.05 var(--display);letter-spacing:-.02em}
+  .lede{color:#3b362e;max-width:48ch;font-size:16px}
+  .pending{
+    border-left:2px solid var(--accent);padding-left:12px;
+    font:12.5px/1.6 var(--mono);color:var(--muted);
+  }
+  .mono{font-family:var(--mono)}
+
+  /* ---------- page frame ---------- */
+  .main{padding:26px 0 72px}
+  .sec-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    border-top:1px solid var(--ink);padding-top:10px;margin:44px 0 18px;
+  }
+  .sec-head .num{font:10px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .sec-link{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+  /* ---------- home hero ---------- */
+  .hero{display:grid;gap:26px;padding:6px 0 0}
+  @media (min-width:900px){ .hero{grid-template-columns:1.4fr .8fr;align-items:end;gap:40px} }
+  .hero .display{margin:10px 0 16px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;
+    background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+    font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  }
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.small{min-height:40px;padding:0 14px;font-size:10px}
+
+  .index{border:1px solid var(--line);background:var(--card);padding:14px 14px 6px}
+  .index-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .idx{display:flex;align-items:center;justify-content:space-between;gap:12px;
+       min-height:46px;border-top:1px solid var(--line);padding:6px 0}
+  .idx .n{font:10px var(--mono);color:var(--muted)}
+  .idx .who{flex:1;min-width:0}
+  .idx .who b{display:block;font-weight:500;font-size:14px;line-height:1.25}
+  .idx .who span{display:block;font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .idx .arrow{font:12px var(--mono);color:var(--muted)}
+
+  .focus{display:grid;gap:0;margin-top:38px;border-top:1px solid var(--line)}
+  .focus .row{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;
+              padding:12px 0;border-bottom:1px solid var(--line)}
+  .focus .n{font:10px var(--mono);color:var(--muted)}
+  .focus .t{font:12.5px/1.55 var(--mono);color:var(--muted)}
+  @media (min-width:760px){ .focus{grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+    .focus .row{border-bottom:0;padding:14px 18px 14px 0} .focus .row+.row{border-left:1px solid var(--line);padding-left:18px} }
+
+  /* ---------- project cards ---------- */
+  .grid-projects{display:grid;gap:14px}
+  @media (min-width:720px){ .grid-projects{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (min-width:1020px){ .grid-projects{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+  .pcard{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+  .pcard:hover{border-color:rgba(23,21,15,.45)}
+  .pcard:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .art{
+    position:relative;aspect-ratio:4/3;border-bottom:1px solid var(--line);overflow:hidden;
+    background-color:#EFE7D8;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(23,21,15,.055) 0 1px, transparent 1px 9px),
+      radial-gradient(circle at 78% 22%, rgba(180,58,34,.16) 0 34%, transparent 34.5%),
+      linear-gradient(160deg, #F1EADC 0%, #E6DCC9 100%);
+    display:grid;place-items:center;
+  }
+  .art .big{font:600 clamp(38px,9vw,64px)/1 var(--display);color:rgba(23,21,15,.16);letter-spacing:-.04em}
+  .art .tagtop{position:absolute;top:10px;left:10px}
+  .pbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .pill{
+    display:inline-flex;align-items:center;min-height:22px;padding:0 8px;
+    border:1px solid var(--line);background:transparent;
+    font:9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  }
+  .pill.solid{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .ptitle{font:600 21px/1.15 var(--display);letter-spacing:-.01em}
+  .psumm{font:12.5px/1.55 var(--mono);color:var(--muted)}
+  .ptech{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .ptech .pill{min-height:20px;font-size:9px}
+  .popen{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+
+  /* ---------- chips ---------- */
+  .workbar{position:sticky;top:58px;z-index:10;background:var(--paper);padding:12px 0 0;margin-bottom:4px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;
+    border:1px solid var(--line);color:var(--muted);
+    font:10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .count{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:6px 0 14px}
+
+  /* ---------- page headings ---------- */
+  .page-head{border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+  .page-head .display{font-size:clamp(34px,8.4vw,64px);margin:8px 0 10px}
+
+  /* ---------- team ---------- */
+  .members{display:grid;gap:12px;align-items:start}
+  @media (min-width:760px){ .members{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .member{border:1px solid var(--line);background:var(--card);min-width:0}
+  .member-head{
+    width:100%;display:flex;align-items:center;gap:12px;padding:14px;min-height:64px;
+  }
+  .member-head .n{font:10px var(--mono);color:var(--muted);align-self:flex-start;padding-top:4px}
+  .member-head .who{flex:1;min-width:0}
+  .member-head .who b{display:block;font:600 19px/1.2 var(--display);letter-spacing:-.01em}
+  .member-head .who span{font:9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .member-head .sign{font:14px var(--mono);color:var(--muted)}
+  .member-body{padding:0 14px 16px;border-top:1px solid var(--line);margin-top:0}
+  .member-body .sect{padding-top:12px}
+  .member-body .role{font:11px/1.6 var(--mono);color:var(--muted);letter-spacing:.02em}
+  .member-body .bio{
+    font:12.5px/1.6 var(--mono);color:var(--muted);
+    border-left:2px solid var(--accent);padding-left:12px;margin-top:10px;
+  }
+  .member-body .skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chan{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;
+        border-top:1px solid var(--line);padding:9px 0;font:11px/1.45 var(--mono)}
+  .chan .k{color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:9.5px}
+  .chan .v.missing{color:var(--muted);font-style:italic}
+
+  /* ---------- detail ---------- */
+  .back{display:inline-flex;align-items:center;min-height:44px;font:10px var(--mono);
+        letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .dhead{padding:2px 0 18px;border-bottom:1px solid var(--ink)}
+  .dhead .ptitle{font-size:clamp(30px,7.6vw,56px);margin:10px 0}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .gal{display:grid;gap:10px;margin-top:18px}
+  @media (min-width:900px){ .gal{grid-template-columns:1.35fr .75fr;gap:18px;align-items:start} }
+  .frame{
+    position:relative;aspect-ratio:16/10;border:1px solid var(--line);overflow:hidden;
+    background-color:#EDE5D6;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(23,21,15,.05) 0 1px, transparent 1px 10px),
+      radial-gradient(circle at 20% 80%, rgba(180,58,34,.14) 0 30%, transparent 30.5%),
+      linear-gradient(150deg,#F2EBDE,#E3D8C4);
+    display:grid;place-items:center;
+  }
+  .frame .label{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(23,21,15,.55)}
+  .caption{font:10px/1.5 var(--mono);color:var(--muted);padding-top:6px;letter-spacing:.02em}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+  .thumb{
+    position:relative;aspect-ratio:16/10;border:1px solid var(--line);overflow:hidden;
+    background-image:repeating-linear-gradient(135deg, rgba(23,21,15,.05) 0 1px, transparent 1px 8px);
+    background-color:#EFE7D8;display:grid;place-items:center;
+    font:9px var(--mono);letter-spacing:.1em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .thumb[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+  .side{border:1px solid var(--line);background:var(--card);padding:14px}
+  .side h2{font:600 16px/1.2 var(--display);margin-bottom:8px}
+  .side .note{font:10.5px/1.6 var(--mono);color:var(--muted);margin-top:10px}
+  .prose{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+  .prose h2{font:600 clamp(20px,3.4vw,25px)/1.15 var(--display);margin-bottom:10px}
+  .kv{display:grid;gap:8px}
+  @media (min-width:760px){ .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px} }
+  .whogrid{display:grid;gap:10px;margin-top:6px}
+  @media (min-width:760px){ .whogrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .person{border:1px solid var(--line);background:var(--card);padding:12px;min-width:0}
+  .person .top{display:flex;gap:10px;align-items:center}
+  .avatar{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+          display:grid;place-items:center;font:9px var(--mono);color:var(--muted);flex:0 0 auto}
+  .person b{display:block;font:600 14px/1.2 var(--sans)}
+  .person .role{font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .person .did{font:11px/1.6 var(--mono);color:var(--muted);margin-top:8px}
+
+  /* ---------- contact ---------- */
+  .contacts{display:grid;gap:10px}
+  @media (min-width:820px){ .contacts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .cmember{border:1px solid var(--line);background:var(--card);padding:14px;min-width:0}
+  .cmember .who b{display:block;font:600 19px/1.2 var(--display);margin-bottom:2px}
+  .cmember .who span{font:9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .foot{border-top:1px solid var(--ink);margin-top:56px;padding:22px 0 40px}
+  .foot-in{display:grid;gap:16px}
+  @media (min-width:760px){ .foot-in{grid-template-columns:1.4fr 1fr 1fr} }
+  .foot p,.foot a{font:10.5px/1.7 var(--mono);color:var(--muted)}
+  .foot .fh{font:9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+  .foot nav{display:flex;flex-direction:column;gap:2px}
+  .foot nav a{min-height:28px}
+  .note-inline{font:10.5px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="previewbar" role="note">
+  <div class="shell"><b>Design preview</b><span>Placeholder content</span></div>
+</div>
+
+<div id="app" v-cloak>
+
+  <header class="site-head">
+    <div class="shell head-in">
+      <a class="brand" href="#/" @click="closeAll">[Team&nbsp;<span>Name</span>]</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#/work"  :aria-current="view==='work' ? 'page' : null">Work</a>
+        <a href="#/team"  :aria-current="view==='team' ? 'page' : null">Team</a>
+        <a href="#/contact" :aria-current="view==='contact' ? 'page' : null">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ============================== HOME -->
+    <section v-if="view==='home'" aria-labelledby="home-title">
+      <div class="shell">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">UI Lanjut · provisional landing page</p>
+            <h1 class="display" id="home-title">Five people,<br>one <em>workbench</em>.</h1>
+            <p class="lede">
+              A five-person team in the UI Lanjut course. Team name, what we build, and who we build
+              it for stay open until the team fills them in.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#/work">See the work</a>
+              <a class="btn ghost" href="#/team">Meet the team</a>
+            </div>
+          </div>
+
+          <aside class="index" aria-label="Team index">
+            <div class="index-head">
+              <p class="eyebrow">Index — five members</p>
+              <a class="sec-link" href="#/team">Open →</a>
+            </div>
+            <a class="idx" v-for="(m,i) in members" :key="m.id" href="#/team">
+              <span class="n">{{ pad(i+1) }}</span>
+              <span class="who"><b>{{ m.name }}</b><span>Role pending</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+
+        <div class="focus" aria-label="Focus and values, pending team copy">
+          <div class="row"><span class="n">01</span><span class="t">[FOCUS — PENDING]</span></div>
+          <div class="row"><span class="n">02</span><span class="t">[FOCUS — PENDING]</span></div>
+          <div class="row"><span class="n">03</span><span class="t">[FOCUS — PENDING]</span></div>
+        </div>
+
+        <div class="sec-head">
+          <div><span class="num">01 / Selected work</span><h2 class="h2" style="margin-top:4px">Sample projects</h2></div>
+          <a class="sec-link" href="#/work">All projects →</a>
+        </div>
+
+        <div class="grid-projects">
+          <a class="pcard" v-for="p in projects" :key="p.slug" :href="'#/project/'+p.slug">
+            <div class="art" aria-hidden="true">
+              <span class="pill solid tagtop">Sample</span>
+              <span class="big">{{ pad(p.n) }}</span>
+            </div>
+            <div class="pbody">
+              <span class="eyebrow">{{ p.category }}</span>
+              <span class="ptitle">{{ p.title }}</span>
+              <span class="psumm">{{ p.summary }}</span>
+              <div class="ptech">
+                <span class="pill" v-for="t in p.tech" :key="t">{{ t }}</span>
+              </div>
+              <span class="popen">Open project →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="sec-head">
+          <div><span class="num">02 / The team</span><h2 class="h2" style="margin-top:4px">Five names, placeholders for now</h2></div>
+          <a class="sec-link" href="#/team">Profiles →</a>
+        </div>
+        <p class="lede" style="margin-bottom:14px">
+          Roles, skills, and bios arrive with the real content. The cards below open on the Team page.
+        </p>
+        <a class="btn ghost" href="#/team">Open team profiles</a>
+      </div>
+    </section>
+
+    <!-- ============================== WORK -->
+    <section v-else-if="view==='work'" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="page-head">
+          <p class="eyebrow">02 / Showcase</p>
+          <h1 class="display" id="work-title">Selected work</h1>
+          <p class="lede">Three samples. Categories come from the projects on screen; the real list arrives later.</p>
+        </div>
+
+        <div class="workbar">
+          <div class="chips" role="group" aria-label="Filter by category">
+            <button class="chip" :aria-pressed="filter==='all'" @click="setFilter('all')">All</button>
+            <button class="chip" v-for="c in categories" :key="c" :aria-pressed="filter===c" @click="setFilter(c)">{{ c }}</button>
+          </div>
+        </div>
+
+        <p class="count" aria-live="polite">Showing {{ filtered.length }} of {{ projects.length }}</p>
+
+        <div class="grid-projects" v-if="filtered.length">
+          <a class="pcard" v-for="p in filtered" :key="p.slug" :href="'#/project/'+p.slug">
+            <div class="art" aria-hidden="true">
+              <span class="pill solid tagtop">Sample</span>
+              <span class="big">{{ pad(p.n) }}</span>
+            </div>
+            <div class="pbody">
+              <span class="eyebrow">{{ p.category }}</span>
+              <span class="ptitle">{{ p.title }}</span>
+              <span class="psumm">{{ p.summary }}</span>
+              <div class="ptech"><span class="pill" v-for="t in p.tech" :key="t">{{ t }}</span></div>
+              <span class="popen">Open project →</span>
+            </div>
+          </a>
+        </div>
+
+        <div v-else class="pending" style="margin-top:8px">
+          No projects in this category. [Empty state — pending real data.]
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TEAM -->
+    <section v-else-if="view==='team'" aria-labelledby="team-title">
+      <div class="shell">
+        <div class="page-head">
+          <p class="eyebrow">03 / About the team</p>
+          <h1 class="display" id="team-title">The team</h1>
+          <p class="lede">Tap a card to open that person’s profile and contact rows. Roles, skills, bios, and
+          destinations are placeholders until each member sends them.</p>
+        </div>
+
+        <div class="members">
+          <article class="member" v-for="(m,i) in members" :key="m.id">
+            <button class="member-head" :aria-expanded="open===m.id" :aria-controls="'body-'+m.id" @click="toggle(m.id)">
+              <span class="n">{{ pad(i+1) }}</span>
+              <span class="who"><b>{{ m.name }}</b><span>Role pending</span></span>
+              <span class="sign" aria-hidden="true">{{ open===m.id ? '−' : '+' }}</span>
+            </button>
+            <div class="member-body" :id="'body-'+m.id" v-show="open===m.id">
+              <div class="sect">
+                <div class="avatar" aria-hidden="true">[ ]</div>
+                <p class="role">Role pending · Skills pending</p>
+                <p class="bio">[BIO — PENDING] A short paragraph from this person: what they work on and what
+                they want to be known for.</p>
+                <div class="skills">
+                  <span class="pill">[Skill]</span><span class="pill">[Skill]</span><span class="pill">[Skill]</span>
+                </div>
+              </div>
+              <div class="sect" style="margin-top:12px">
+                <div class="chan"><span class="k">Email</span><span class="v missing">not provided</span></div>
+                <div class="chan"><span class="k">GitHub</span><span class="v missing">not provided</span></div>
+                <div class="chan"><span class="k">LinkedIn</span><span class="v missing">not provided</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="note-inline">
+          Missing destinations stay as plain text in this preview. Real links go in before submission.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECT DETAIL -->
+    <section v-else-if="view==='project' && project" aria-labelledby="project-title">
+      <div class="shell">
+        <a class="back" href="#/work">← All projects</a>
+
+        <div class="dhead">
+          <p class="eyebrow">{{ project.category }} · Sample project {{ project.n }}</p>
+          <h1 class="ptitle" id="project-title">{{ project.title }}</h1>
+          <p class="pending" style="max-width:60ch">{{ project.summary }}</p>
+          <div class="meta" style="margin-top:14px">
+            <span class="pill solid">Sample</span>
+            <span class="pill" v-for="t in project.tech" :key="t">{{ t }}</span>
+          </div>
+        </div>
+
+        <div class="gal">
+          <div>
+            <div class="frame" role="img" :aria-label="'Sample screen '+(shot+1)+' placeholder'">
+              <span class="label">{{ project.gallery[shot] }}</span>
+            </div>
+            <p class="caption">[CAPTION — PENDING] One line about what screen {{ shot+1 }} shows.</p>
+            <div class="thumbs" role="group" aria-label="Sample screens">
+              <button class="thumb" v-for="(g,gi) in project.gallery" :key="g"
+                      :aria-pressed="shot===gi" @click="showShot(gi)">
+                Screen {{ gi+1 }}
+              </button>
+            </div>
+          </div>
+
+          <aside class="side" aria-label="Where to see the work">
+            <h2>See the work</h2>
+            <div class="chan"><span class="k">Live demo</span><span class="v missing">not provided</span></div>
+            <div class="chan"><span class="k">Source</span><span class="v missing">not provided</span></div>
+            <p class="note">Links appear here once a real URL exists. The screenshots stay either way.</p>
+          </aside>
+        </div>
+
+        <div class="prose kv">
+          <div>
+            <h2>Background</h2>
+            <p class="pending">[BACKGROUND — PENDING] Why the team built this, in three or four sentences.</p>
+          </div>
+          <div>
+            <h2>Goals</h2>
+            <p class="pending">[GOALS — PENDING] Two or three aims the project set out to reach.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h2>Features</h2>
+          <p class="pending">[FEATURES — PENDING] What the build actually does, verified against the working
+          version rather than the plan.</p>
+        </div>
+
+        <div class="prose">
+          <h2>Who did what</h2>
+          <p class="lede" style="font-size:14px;margin-bottom:12px">
+            Three slots sit here in the preview. The real page names every contributor on this project.
+          </p>
+          <div class="whogrid">
+            <div class="person" v-for="n in 3" :key="n">
+              <div class="top">
+                <span class="avatar" aria-hidden="true">[ ]</span>
+                <span><b>[Member name]</b><span class="role">Role pending</span></span>
+              </div>
+              <p class="did">[CONTRIBUTION — PENDING] What this person actually built or ran on this project.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <div><span class="num">Next</span><h2 class="h2" style="margin-top:4px">Other samples</h2></div>
+          <a class="sec-link" href="#/work">All projects →</a>
+        </div>
+        <div class="grid-projects">
+          <a class="pcard" v-for="p in others" :key="p.slug" :href="'#/project/'+p.slug">
+            <div class="art" aria-hidden="true"><span class="big">{{ pad(p.n) }}</span></div>
+            <div class="pbody">
+              <span class="eyebrow">{{ p.category }}</span>
+              <span class="ptitle">{{ p.title }}</span>
+              <span class="popen">Open project →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT -->
+    <section v-else-if="view==='contact'" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="page-head">
+          <p class="eyebrow">04 / Contact</p>
+          <h1 class="display" id="contact-title">Contact</h1>
+          <p class="lede">Channels grouped by member. Anything the team has not supplied yet stays as plain
+          text, so nobody taps a dead link.</p>
+        </div>
+
+        <div class="contacts">
+          <article class="cmember" v-for="m in members" :key="m.id">
+            <div class="who" style="margin-bottom:8px">
+              <b>{{ m.name }}</b>
+              <span>Role pending</span>
+            </div>
+            <div class="chan"><span class="k">Email</span><span class="v missing">not provided</span></div>
+            <div class="chan"><span class="k">GitHub</span><span class="v missing">not provided</span></div>
+            <div class="chan"><span class="k">LinkedIn</span><span class="v missing">not provided</span></div>
+          </article>
+        </div>
+
+        <p class="note-inline">
+          The shared group repository is listed in the project hand-off, not on this page. A project’s own
+          source URL is a separate field on its detail page.
+        </p>
+      </div>
+    </section>
+
+    <section v-else class="shell" aria-labelledby="missing-title">
+      <div class="page-head">
+        <p class="eyebrow">404</p>
+        <h1 class="display" id="missing-title">That page is not here</h1>
+        <p class="lede">The link may be stale. Head back to the showcase.</p>
+      </div>
+      <a class="btn" href="#/work">Go to work</a>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="shell foot-in">
+      <div>
+        <p class="fh">[Team Name]</p>
+        <p>Design preview for team review. Placeholder text, roles, images, and contacts throughout.</p>
+      </div>
+      <div>
+        <p class="fh">Pages</p>
+        <nav aria-label="Footer">
+          <a href="#/work">Work</a>
+          <a href="#/team">Team</a>
+          <a href="#/contact">Contact</a>
+          <a href="#/">Home</a>
+        </nav>
+      </div>
+      <div>
+        <p class="fh">Status</p>
+        <p>Flows working: home → project → showcase, team expand, category filter, gallery, contacts.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="./vue.global.prod.js"></script>
+<script>
+const MEMBERS = [
+  { id: 'jordan',            name: 'Jordan' },
+  { id: 'denis',             name: 'Denis Hendri Wawo' },
+  { id: 'nadya',             name: 'Nadya Calystha Andini' },
+  { id: 'arvia',             name: 'Arvia Marthina Keliduan' },
+  { id: 'saffira',           name: 'Saffira Indana Zulfa' }
+];
+
+const PROJECTS = [
+  {
+    n: 1,
+    slug: 'sample-01',
+    title: 'Sample Project One',
+    category: 'Software Engineering',
+    summary: 'Summary pending — one or two lines from the team.',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    gallery: ['Sample screen 1', 'Sample screen 2', 'Sample screen 3']
+  },
+  {
+    n: 2,
+    slug: 'sample-02',
+    title: 'Sample Project Two',
+    category: 'Data & Business Intelligence',
+    summary: 'Summary pending — one or two lines from the team.',
+    tech: ['[Tech]', '[Tech]'],
+    gallery: ['Sample screen 1', 'Sample screen 2', 'Sample screen 3']
+  },
+  {
+    n: 3,
+    slug: 'sample-03',
+    title: 'Sample Project Three',
+    category: 'Business & Analytics',
+    summary: 'Summary pending — one or two lines from the team.',
+    tech: ['[Tech]', '[Tech]'],
+    gallery: ['Sample screen 1', 'Sample screen 2', 'Sample screen 3']
+  }
+];
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [name, slug] = raw.split('/');
+  return { name: name || 'home', slug: slug || null };
+}
+
+const { createApp } = Vue;
+
+createApp({
+  data() {
+    return {
+      members: MEMBERS,
+      projects: PROJECTS,
+      route: parseHash(),
+      open: null,
+      filter: 'all',
+      shot: 0
+    };
+  },
+  computed: {
+    view() { return this.route.name; },
+    project() {
+      if (this.view !== 'project') return null;
+      return this.projects.find(p => p.slug === this.route.slug) || null;
+    },
+    others() {
+      const current = this.project;
+      return this.projects.filter(p => !current || p.slug !== current.slug);
+    },
+    categories() {
+      return [...new Set(this.projects.map(p => p.category))];
+    },
+    filtered() {
+      return this.filter === 'all'
+        ? this.projects
+        : this.projects.filter(p => p.category === this.filter);
+    }
+  },
+  methods: {
+    pad(n) { return String(n).padStart(2, '0'); },
+    setFilter(c) { this.filter = c; },
+    toggle(id) { this.open = this.open === id ? null : id; },
+    showShot(i) { this.shot = i; },
+    closeAll() { this.open = null; }
+  },
+  mounted() {
+    window.addEventListener('hashchange', () => {
+      this.route = parseHash();
+      this.shot = 0;
+      window.scrollTo(0, 0);
+    });
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
